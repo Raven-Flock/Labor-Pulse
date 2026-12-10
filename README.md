@@ -21,6 +21,22 @@ npm install
 npm run dev
 ```
 
+**Relative-path build** (for itch.io's HTML5 upload, or any folder / base path):
+
+```bash
+npm run build:relative   # -> dist/client, index.html at the root, every URL relative
+```
+
+Zip the contents of `dist/client` (index.html at the zip root). This build uses hash history, so it does not depend on the URL path it is served from. The GitHub Pages deploy is unchanged and still builds with `PAGES_BASE=/Labor-Pulse/`.
+
+**Download build** (a folder that opens by double-clicking `index.html`, i.e. from `file://`):
+
+```bash
+npm run build:download   # -> dist/client: index.html (JS inlined) + styles-*.css + brand/ + positions/ + icons
+```
+
+Browsers block external module scripts on `file://`, so this build inlines the single JS chunk into `index.html` and drops the web-app manifest. Keep the whole folder together.
+
 ---
 
 Raven Flock — quiet tools.  

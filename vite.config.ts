@@ -150,6 +150,13 @@ function authPopupPlugin(): Plugin {
  */
 const pagesBase = process.env.PAGES_BASE;
 
+/**
+ * Download build (scripts/build-download.mjs): one JS chunk, so the entry can
+ * be inlined into index.html and the page opens from file://, where browsers
+ * refuse to load external module scripts and dynamic imports.
+ */
+const downloadBuild = process.env.DOWNLOAD_BUILD === "1";
+
 // `0.0.0.0:8080` is the live-preview contract — don't change host/port.
 // The dev server starts once `src/router.tsx` and `src/routes/` exist — see
 // AGENTS.md § "First scaffold".
@@ -166,6 +173,9 @@ export default defineConfig(({ command, isPreview }) => ({
     strictPort: true,
   },
   resolve: { tsconfigPaths: true },
+  ...(downloadBuild
+    ? { build: { rollupOptions: { output: { inlineDynamicImports: true } } } }
+    : {}),
   plugins: [
     pgliteBootstrapPlugin(),
     // Before tanstackStart so /auth/popup never falls through to the SPA.

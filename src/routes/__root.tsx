@@ -35,7 +35,10 @@ export const Route = createRootRoute({
     links: [
       { rel: "icon", type: "image/svg+xml", href: publicAsset("/favicon.svg") },
       { rel: "stylesheet", href: appCss },
-      { rel: "manifest", href: publicAsset("/manifest.webmanifest") },
+      // The file:// download build has no web-app manifest (browsers won't load one from disk).
+      ...(import.meta.env.VITE_DOWNLOAD_BUILD === "1"
+        ? []
+        : [{ rel: "manifest", href: publicAsset("/manifest.webmanifest") }]),
       { rel: "apple-touch-icon", href: publicAsset("/apple-touch-icon.png") },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
