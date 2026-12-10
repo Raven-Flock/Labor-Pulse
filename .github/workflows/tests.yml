@@ -1,0 +1,29 @@
+name: Tests
+
+# Runs on every pull request (drafts included). Typecheck plus the Labor Pulse
+# unit tests. Does not build or deploy; pages.yml still owns that on main.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx tsc --noEmit
+
+      - name: Labor Pulse unit tests
+        run: npm run test:labor

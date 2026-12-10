@@ -8,7 +8,12 @@ import {
   DEFAULT_SESSION,
   DEFAULT_SETTINGS,
 } from "./defaults";
-import { callDecision, expectedDuration, recomputeIntervals } from "./engine";
+import {
+  callDecision,
+  expectedDuration,
+  recomputeIntervals,
+  sessionAtLoad,
+} from "./engine";
 import type {
   BagItem,
   BagListId,
@@ -503,6 +508,7 @@ export const useLaborStore = create<LaborStore>()(
         state.bags = next.bags;
         state.bagSections = next.bagSections;
         state.bagRevision = next.bagRevision;
+        state.session = sessionAtLoad(state.session, state.settings);
       },
       partialize: (s) => ({
         onboarded: s.onboarded,

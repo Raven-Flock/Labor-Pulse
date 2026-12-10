@@ -25,12 +25,21 @@ export function mean(values: number[]): number | null {
   return values.reduce((a, b) => a + b, 0) / values.length;
 }
 
+/**
+ * Gap from the start of the previous wave of the same mode (labor or
+ * practice) to this one. A gap never spans a mode switch, so the first wave
+ * after switching has no interval until a same-mode wave comes before it.
+ */
 export function recomputeIntervals(waves: Wave[]): Wave[] {
   const sorted = [...waves].sort((a, b) => a.start - b.start);
-  return sorted.map((w, i) => ({
-    ...w,
-    interval: i === 0 ? null : w.start - sorted[i - 1]!.start,
-  }));
+  let lastLaborStart: number | null = null;
+  let lastPracticeStart: number | null = null;
+  return sorted.map((w) => {
+    const prevStart = w.isPractice ? lastPracticeStart : lastLaborStart;
+    if (w.isPractice) lastPracticeStart = w.start;
+    else lastLaborStart = w.start;
+    return { ...w, interval: prevStart == null ? null : w.start - prevStart };
+  });
 }
 
 export function completedLabor(waves: Wave[], resetAt: number | null): Wave[] {
@@ -352,6 +361,22 @@ export function peakHintRatio(
 
 export function defaultCallRule(firstBaby: boolean): CallRule {
   return firstBaby ? "5-1-1" : "4-1-1";
+}
+
+/**
+ * The session to start from when the app loads. "Practice as default" only
+ * picks the starting mode: once labor has really started the saved mode is
+ * left alone, so a reload can never turn real labor into Practice (which
+ * mutes the in-app call reminder). Runs once per load, never on a later
+ * in-session mode switch.
+ */
+export function sessionAtLoad(
+  session: Session,
+  settings: Pick<Settings, "practiceDefault">,
+): Session {
+  if (!settings.practiceDefault) return session;
+  if (session.practiceOnly || session.laborStartedAt != null) return session;
+  return { ...session, practiceOnly: true };
 }
 
 export function cv(values: number[]): number {

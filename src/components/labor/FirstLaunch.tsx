@@ -70,7 +70,7 @@ export function FirstLaunch() {
                 ]}
               />
               <p className="mt-2 text-[14px] text-muted">
-                Practice never trips hospital alerts. You can switch later.
+                Practice never triggers the in-app call reminder. You can switch later.
               </p>
             </div>
           </div>

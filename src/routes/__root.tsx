@@ -24,7 +24,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "A quiet labor companion from Raven Flock. Time contractions, breathe the peak, and know when to call.",
+          "A quiet labor companion from Raven Flock. Time contractions, breathe the peak, and see when your timing matches your call rule.",
       },
       { name: "theme-color", content: "#0E1014" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
