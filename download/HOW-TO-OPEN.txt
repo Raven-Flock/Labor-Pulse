@@ -1,0 +1,32 @@
+LABOR PULSE — how to open it
+Raven Flock · Consider the ravens.
+
+1. Unzip the file you downloaded. You will get a folder called "Labor Pulse".
+2. Open that folder and double-click the file named "index.html".
+   It opens in your web browser on a computer.
+3. Keep everything in the folder together. The pictures and the style file
+   sit beside index.html and the page needs them there.
+
+If nothing happens when you double-click, right-click index.html, choose
+"Open with", and pick your web browser.
+
+Your phone
+Opening a local file on a phone can be awkward. The same app is free on the
+web: https://raven-flock.github.io/Labor-Pulse/
+
+Where your information lives
+Your log stays in this browser on your device; Labor Pulse does not upload
+it. The app loads its font from Google Fonts, so Google receives your IP
+address when it opens. If you use a different browser, a
+private window, or clear your browser's site data, you will start fresh. That
+also means a log kept here will not appear on another device.
+
+Good to know
+- This is a plain web page, not an offline app. It loads its font from Google
+  Fonts when you are online; without a connection it uses your device's
+  standard font. We do not promise it works without a connection.
+- Labor Pulse is not a medical device. Timing is a pattern guess. Dilation,
+  water, bleeding, and baby movement matter more. Call your midwife or
+  hospital if anything feels wrong.
+
+Questions: ravenflockstudio@gmail.com
