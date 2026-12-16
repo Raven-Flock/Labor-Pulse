@@ -83,8 +83,8 @@ export const BREATH_META: Record<
     name: "Light / accelerated",
     what: "Shorter, lighter mouth breaths. Stay shallow on purpose. Do not gulp air.",
     when: "Active labor, when slow breathing is not enough and the peak is sharp.",
-    cue: "Low voice. Don’t chase it.",
-    how: "Low rib inhale. Low ooo or sss for 6–8 seconds.",
+    cue: "Light and shallow. Don’t chase it.",
+    how: "Small, light mouth breaths. Keep each one shallow.",
   },
   "light-blow": {
     name: "Patterned (pant-pant-blow / hee-hee-hoo)",
