@@ -187,7 +187,25 @@ export default defineConfig(({ command, isPreview }) => ({
     tailwindcss(),
     tanstackStart(
       pagesBase
-        ? { prerender: { enabled: true, crawlLinks: false }, pages: [{ path: "/" }] }
+        ? {
+            // Only the pages listed here are prerendered (no automatic discovery
+            // of every static route).
+            prerender: { enabled: true, crawlLinks: false, autoStaticPathsDiscovery: false },
+            pages: [
+              { path: "/" },
+              // GitHub Pages build only (absolute base). The relative builds
+              // (PAGES_BASE=./) post-process just index.html, so they stay at "/".
+              ...(pagesBase.startsWith("/")
+                ? [
+                    { path: "/privacy" },
+                    // GitHub Pages serves 404.html for any unknown address.
+                    // "/404" is the catch-all route (src/routes/$.tsx), so this is
+                    // the same not-found screen the browser will show.
+                    { path: "/404", prerender: { outputPath: "/404.html" } },
+                  ]
+                : []),
+            ],
+          }
         : undefined,
     ),
     ...((command === "build" || isPreview) && !pagesBase

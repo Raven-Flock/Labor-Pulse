@@ -1,0 +1,53 @@
+name: Download build
+
+# Builds the file:// download edition for QA and uploads it as an artifact, so
+# it can be tested without a clone. Does not publish, release or deploy anything.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx tsc --noEmit
+
+      - name: Labor Pulse unit tests
+        run: npm run test:labor
+
+      - name: Download build
+        run: npm run build:download
+
+      # build:download writes dist/client. The buyer's instructions go in beside
+      # index.html, and the zip holds one folder named "Labor Pulse", as
+      # download/HOW-TO-OPEN.txt tells the buyer.
+      - name: Add the buyer instructions and zip
+        run: |
+          cp download/HOW-TO-OPEN.txt dist/client/HOW-TO-OPEN.txt
+          rm -rf "$RUNNER_TEMP/labor-pulse-download"
+          mkdir -p "$RUNNER_TEMP/labor-pulse-download/Labor Pulse"
+          cp -a dist/client/. "$RUNNER_TEMP/labor-pulse-download/Labor Pulse/"
+          cd "$RUNNER_TEMP/labor-pulse-download"
+          python3 -m zipfile -c labor-pulse-download.zip "Labor Pulse"
+          python3 -m zipfile -l labor-pulse-download.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: labor-pulse-download-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/labor-pulse-download/labor-pulse-download.zip
+          retention-days: 14
+          if-no-files-found: error

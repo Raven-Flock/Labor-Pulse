@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useId } from "react";
 import { DISCLAIMER, LOG_PRIVACY } from "@/lib/labor/copy";
 import { hapticsAreVisualOnly } from "@/lib/labor/haptics";
@@ -281,6 +282,11 @@ export function SettingsScreen() {
       <p className="text-[14px] text-muted">
         If this helped, a tip jar will live here later. Never required. No ads. No
         account.
+      </p>
+      <p className="text-[14px] text-muted">
+        <Link to="/privacy" className="underline underline-offset-4">
+          Privacy
+        </Link>
       </p>
     </div>
   );

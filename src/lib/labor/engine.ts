@@ -364,11 +364,21 @@ export function defaultCallRule(firstBaby: boolean): CallRule {
 }
 
 /**
+ * The session after the person picks a mode on the mode slider. Picking Labor
+ * is remembered (`laborPicked`), so a reload keeps it even before any wave is
+ * logged; picking Practice forgets it.
+ */
+export function pickMode(session: Session, practice: boolean): Session {
+  return { ...session, practiceOnly: practice, laborPicked: !practice };
+}
+
+/**
  * The session to start from when the app loads. "Practice as default" only
- * picks the starting mode: once labor has really started the saved mode is
- * left alone, so a reload can never turn real labor into Practice (which
- * mutes the in-app call reminder). Runs once per load, never on a later
- * in-session mode switch.
+ * picks the starting mode when the person has not chosen one: once labor has
+ * really started, or Labor was picked on the mode slider, the saved mode is
+ * left alone, so a reload can never turn Labor into Practice (which mutes the
+ * in-app call reminder). Runs once per load, never on a later in-session mode
+ * switch.
  */
 export function sessionAtLoad(
   session: Session,
@@ -376,6 +386,7 @@ export function sessionAtLoad(
 ): Session {
   if (!settings.practiceDefault) return session;
   if (session.practiceOnly || session.laborStartedAt != null) return session;
+  if (session.laborPicked) return session;
   return { ...session, practiceOnly: true };
 }
 
