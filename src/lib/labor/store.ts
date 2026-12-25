@@ -11,6 +11,7 @@ import {
 import {
   callDecision,
   expectedDuration,
+  pickMode,
   recomputeIntervals,
   sessionAtLoad,
 } from "./engine";
@@ -157,7 +158,7 @@ export const useLaborStore = create<LaborStore>()(
 
       setPractice: (on) =>
         set({
-          session: { ...get().session, practiceOnly: on },
+          session: pickMode(get().session, on),
         }),
 
       startWave: () => {
@@ -487,6 +488,7 @@ export const useLaborStore = create<LaborStore>()(
           session: {
             ...DEFAULT_SESSION,
             practiceOnly: get().session.practiceOnly,
+            laborPicked: get().session.laborPicked,
           },
           call: { open: false, reason: null, dismissedUntil: null },
         }),

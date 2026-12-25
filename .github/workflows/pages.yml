@@ -39,8 +39,8 @@ jobs:
         env:
           PAGES_BASE: /Labor-Pulse/
 
-      - name: SPA fallback
-        run: cp dist/client/index.html dist/client/404.html
+      - name: SPA fallback (only if the build did not already write 404.html)
+        run: test -f dist/client/404.html || cp dist/client/index.html dist/client/404.html
 
       - uses: actions/configure-pages@v5
 

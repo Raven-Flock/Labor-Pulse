@@ -51,6 +51,16 @@ export const Route = createRootRoute({
         href: "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap",
       },
     ],
+    scripts: [
+      {
+        // GitHub Pages also serves the app at .../index.html. Show that address
+        // as "/" before the app starts, so the address matches the page it sent
+        // and the page hydrates cleanly (the router has no /index.html route).
+        children: `(function(){var p=location.pathname;if(p===${JSON.stringify(
+          import.meta.env.BASE_URL + "index.html",
+        )})history.replaceState(null,"",p.slice(0,-10)+location.search+location.hash)})()`,
+      },
+    ],
   }),
   component: () => (
     <html lang="en" suppressHydrationWarning className="antialiased">

@@ -119,6 +119,12 @@ export type Settings = {
 export type Session = {
   laborStartedAt: number | null;
   practiceOnly: boolean;
+  /**
+   * True once the person has chosen Labor themselves (the mode slider), so a
+   * reload keeps Labor even with "Practice as default" on. Absent in logs saved
+   * before this field existed; absent means "no pick".
+   */
+  laborPicked?: boolean;
   falseAlarm: boolean;
   phaseResetAt: number | null;
   leftHomeAt: number | null;
